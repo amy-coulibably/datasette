@@ -26,3 +26,6 @@ for nom, base in [("publique", PUBLIC_URL), ("interne", INTERNAL_URL)]:
     test(f"URL {nom}, sans jeton", base + Q, "")
     test(f"URL {nom}, jeton local", base + Q, LOCAL)
     test(f"URL {nom}, jeton personnel", base + Q, PAT)
+
+# export DOMINO_TOKEN
+# python3 -c "import os,base64,json,time;p=os.environ['DOMINO_TOKEN'].split('.')[1];d=json.loads(base64.urlsafe_b64decode(p+'='*(-len(p)%4)));print('iss:',d.get('iss'),'| azp:',d.get('azp'),'| secondes restantes:',int(d['exp']-time.time()))"
